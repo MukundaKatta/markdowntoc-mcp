@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MukundaKatta/markdowntoc",
+  "description": "MCP server: generate a table of contents from Markdown headings.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/MukundaKatta/markdowntoc-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/MukundaKatta/markdowntoc-mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@mukundakatta/markdowntoc-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
