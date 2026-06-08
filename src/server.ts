@@ -48,10 +48,20 @@ export function extractHeadings(markdown: string, maxLevel: number = 6): Heading
     const level = m[1].length;
     if (level > maxLevel) continue;
     const text = m[2].trim();
-    let slug = slugify(text);
-    const n = seen.get(slug) ?? 0;
-    seen.set(slug, n + 1);
-    if (n > 0) slug = `${slug}-${n}`;
+    const base = slugify(text);
+    // GitHub-style disambiguation: the first occurrence keeps the base slug,
+    // subsequent occurrences get `-N`. Crucially, a generated `-N` slug may
+    // itself collide with a base slug elsewhere in the document (e.g. headings
+    // "Foo", "Foo", "Foo 1" all map toward `foo-1`), so keep bumping N until
+    // the candidate is genuinely unused.
+    let n = seen.get(base) ?? 0;
+    let slug = n === 0 ? base : `${base}-${n}`;
+    while (seen.has(slug)) {
+      n += 1;
+      slug = `${base}-${n}`;
+    }
+    seen.set(base, n + 1);
+    seen.set(slug, 1);
     out.push({ level, text, slug });
   }
   return out;
